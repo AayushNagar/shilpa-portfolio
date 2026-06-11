@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found · Shilpa Kankaria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400..650&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; background: #f6f1e8; color: #211c15; font-family: "Instrument Sans", sans-serif; }
+    main { min-height: 90vh; display: grid; place-content: center; text-align: center; gap: 1.1rem; padding: 2rem; }
+    .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; color: #2f4f3e; }
+    h1 { font-family: "Fraunces", serif; font-weight: 560; font-size: clamp(2rem, 5vw, 3.4rem); margin: 0; }
+    h1 em { color: #c2552e; font-weight: 480; }
+    p { color: #6b6155; margin: 0; }
+    a.btn { display: inline-block; margin-top: 1rem; padding: 0.75rem 1.6rem; border-radius: 999px; background: #c2552e; color: #fff; text-decoration: none; font-weight: 600; }
+    a.btn:hover { background: #a23f1d; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="eyebrow">404</span>
+    <h1>This page wandered <em>off the map.</em></h1>
+    <p>Let's get you back somewhere familiar.</p>
+    <div><a class="btn" id="home" href="/">← Back home</a></div>
+  </main>
+  <script>
+    // On *.github.io project pages the site root is /<repo>/, not /
+    if (location.hostname.endsWith("github.io")) {
+      document.getElementById("home").href = "/" + location.pathname.split("/")[1] + "/";
+    }
+  </script>
+</body>
+</html>
